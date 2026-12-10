@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { RocketIcon, ShieldAlertIcon } from 'lucide-react';
-import { GoogleLogin } from '@react-oauth/google';
+import { ShieldAlertIcon } from 'lucide-react';
 import RippleDistortion from '../components/RippleDistortion';
 
 const Login = () => {
@@ -46,7 +45,7 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-8 relative overflow-hidden transition-colors duration-1000 bg-white dark:bg-black">
+        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-white p-4 transition-colors duration-300 dark:bg-black sm:p-8">
             <div className="absolute inset-0 z-0 pointer-events-none">
                 <RippleDistortion
                     src="https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=3416&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -61,11 +60,12 @@ const Login = () => {
                 />
             </div>
 
-            <div className="w-full max-w-[520px] z-10 animate-slide-up">
-                <div className="glass-panel p-16 rounded-[4.5rem] flex flex-col items-center border-black/5 dark:border-white/10 bg-white/90 dark:bg-black/40 shadow-2xl backdrop-blur-3xl relative overflow-hidden">
+            <div className="z-10 w-full max-w-md animate-slide-up">
+                <div className="glass-panel relative flex flex-col items-center overflow-hidden rounded-3xl border-black/5 bg-white/90 p-6 shadow-2xl backdrop-blur-3xl dark:border-white/10 dark:bg-black/50 sm:p-10">
 
-                    <h1 className="text-5xl font-black text-black dark:text-white mb-3 tracking-tighter text-center font-outfit uppercase">TaskVerse</h1>
-                    <p className="text-[#86868B] dark:text-[#A1A1A6] mb-12 text-center text-xl font-bold tracking-tight">
+                    <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-blue-600 font-outfit text-xl font-black text-white shadow-lg shadow-blue-500/20">T</div>
+                    <h1 className="text-center font-outfit text-4xl font-black tracking-tight text-black dark:text-white">TaskVerse</h1>
+                    <p className="mb-8 mt-2 text-center text-base font-medium text-gray-500 dark:text-gray-400">
                         {isSignUp ? 'Create a unique identity in the matrix.' : 'Login to your operational hub.'}
                     </p>
 
@@ -83,38 +83,40 @@ const Login = () => {
                         </div>
                     )}
 
-                    <form onSubmit={handleLogin} className="w-full space-y-10">
-                        <div className="space-y-6">
+                    <form onSubmit={handleLogin} className="w-full space-y-7">
+                        <div className="space-y-5">
                             <div className="space-y-2">
-                                <label className="block text-[10px] font-black text-gray-700 dark:text-white uppercase tracking-[0.3em] ml-4 text-center">Designation</label>
+                                <label htmlFor="username" className="block text-sm font-bold text-gray-700 dark:text-gray-300">Username</label>
                                 <input
+                                    id="username"
                                     type="text"
                                     required
                                     value={username}
                                     onChange={e => setUsername(e.target.value)}
-                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-gray-500 dark:placeholder:text-gray-400 font-outfit tracking-tighter"
-                                    placeholder="DESIGNATION"
+                                    className="ui-focus w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3.5 font-semibold text-black placeholder:text-gray-400 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                                    placeholder="Enter your username"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="block text-[10px] font-black text-gray-700 dark:text-white uppercase tracking-[0.3em] ml-4 text-center">Encryption Key</label>
+                                <label htmlFor="password" className="block text-sm font-bold text-gray-700 dark:text-gray-300">Password</label>
                                 <input
+                                    id="password"
                                     type="password"
                                     required
                                     value={password}
                                     onChange={e => setPassword(e.target.value)}
-                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-gray-500 dark:placeholder:text-gray-400 font-outfit uppercase tracking-tighter"
-                                    placeholder="PASSWORD"
+                                    className="ui-focus w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3.5 font-semibold text-black placeholder:text-gray-400 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                                    placeholder="Enter your password"
                                 />
                             </div>
                         </div>
 
-                        <div className="pt-4 space-y-6">
+                        <div className="space-y-4">
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full h-24 bg-black dark:bg-white text-white dark:text-black hover:bg-gray-900 dark:hover:bg-gray-100 font-black uppercase tracking-[0.4em] text-xs rounded-[2.5rem] transition-all shadow-2xl active:scale-[0.98] disabled:opacity-50"
+                                className="ui-focus h-12 w-full rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-blue-700 disabled:opacity-50"
                             >
                                 {isLoading ? 'Processing Protocol...' : isSignUp ? 'Create Identity' : 'Initiate Session'}
                             </button>
@@ -125,24 +127,24 @@ const Login = () => {
                                     setIsSignUp(!isSignUp);
                                     setErrorMsg('');
                                 }}
-                                className="w-full text-[10px] font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] hover:text-black dark:hover:text-white transition-colors py-2"
+                                className="ui-focus w-full rounded-lg py-2 text-sm font-semibold text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
                             >
                                 {isSignUp ? 'Already registered? Login here' : 'New User? Create Account'}
                             </button>
                         </div>
 
-                        <div className="relative w-full flex items-center justify-center py-6">
+                        <div className="relative flex w-full items-center justify-center py-2">
                             <div className="absolute inset-0 flex items-center">
                                 <span className="w-full border-t border-black/5 dark:border-white/5"></span>
                             </div>
-                            <span className="relative bg-white dark:bg-[#121212] px-6 text-[10px] font-black text-[#86868B] uppercase tracking-[0.4em]">Alternative</span>
+                            <span className="relative bg-white px-4 text-xs font-semibold text-gray-400 dark:bg-[#121212]">or</span>
                         </div>
 
                         <div className="w-full flex flex-col items-center gap-6">
                             <button
                                 type="button"
                                 onClick={() => setErrorMsg('System Alert: Google Authentication will be available in the next deployment cycle.')}
-                                className="w-[400px] h-12 flex items-center justify-center gap-3 bg-white dark:bg-black border border-black/10 dark:border-white/20 rounded-full hover:bg-gray-50 dark:hover:bg-white/5 transition-all shadow-lg active:scale-95 group"
+                                className="ui-focus flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-black/10 bg-white font-semibold transition-colors hover:bg-gray-50 dark:border-white/20 dark:bg-black dark:hover:bg-white/5"
                             >
                                 <svg className="w-5 h-5" viewBox="0 0 24 24">
                                     <path
@@ -168,8 +170,8 @@ const Login = () => {
                     </form>
                 </div>
 
-                <div className="mt-12 text-center">
-                    <p className="text-[10px] text-[#86868B] dark:text-[#424245] font-black uppercase tracking-[0.5em]">Global Authentication Protocol 3.0</p>
+                <div className="mt-6 text-center">
+                    <p className="text-xs font-semibold text-white/60">Secure access to your workspace</p>
                 </div>
             </div>
         </div>

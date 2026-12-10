@@ -14,6 +14,7 @@
     --glass-shadow: rgba(0, 0, 0, 0.05);
     --card-bg: rgba(255, 255, 255, 0.4);
     --accent-blue: #0071E3;
+    --accent-blue-soft: rgba(0, 113, 227, 0.1);
   }
 
   .dark {
@@ -26,6 +27,7 @@
     --glass-shadow: rgba(0, 0, 0, 0.5);
     --card-bg: rgba(255, 255, 255, 0.03);
     --accent-blue: #0A84FF;
+    --accent-blue-soft: rgba(10, 132, 255, 0.14);
   }
 
   body {
@@ -34,6 +36,13 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     @apply font-sans transition-colors duration-500;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -47,14 +56,14 @@
     border: 1px solid var(--glass-border);
     box-shadow: 0 8px 32px 0 var(--glass-shadow);
     color: var(--text-primary);
-    @apply backdrop-blur-3xl transition-all duration-500;
+    @apply backdrop-blur-3xl transition-colors duration-300;
   }
 
   .glass-card {
     background-color: var(--card-bg);
     border: 1px solid var(--glass-border);
     color: var(--text-primary);
-    @apply backdrop-blur-xl transition-all duration-500;
+    @apply backdrop-blur-xl transition-colors duration-300;
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -84,6 +93,33 @@
 
   .progress-bar-inner {
     transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ui-focus {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black;
+  }
+
+  .page-shell {
+    @apply mx-auto max-w-7xl space-y-8 pb-10 md:space-y-10 md:pb-16;
+  }
+
+  .page-title {
+    @apply font-outfit text-4xl font-black leading-none tracking-tight text-black dark:text-white sm:text-5xl lg:text-6xl;
+  }
+
+  .page-subtitle {
+    @apply mt-3 max-w-2xl text-base font-medium leading-relaxed text-gray-500 dark:text-gray-400 sm:text-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

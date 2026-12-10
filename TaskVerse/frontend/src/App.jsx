@@ -19,16 +19,15 @@ const ProtectedRoute = ({ children }) => {
     );
     if (!user) return <Navigate to="/login" />;
     return (
-        <div className="min-h-screen overflow-x-hidden pt-56 pb-32 transition-colors duration-500">
+        <div className="min-h-screen overflow-x-hidden pt-24 pb-28 transition-colors duration-300 md:pt-32 md:pb-0">
             <div className="mesh-gradient"></div>
             <Navbar />
-            <main className="container mx-auto px-6 md:px-12 max-w-[1400px]">
+            <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 {children}
             </main>
-            {/* Creators Footer */}
-            <footer className="w-full text-center py-6 border-t border-black/5 dark:border-white/5 bg-white/40 dark:bg-black/40 backdrop-blur-xl fixed bottom-0 left-0 z-40">
-                <p className="text-[10px] md:text-xs text-gray-500 font-medium tracking-[0.2em] uppercase">
-                    Created by: <span className="text-gray-950 dark:text-gray-300 font-semibold italic">Kartik Jayant, Krish Prajapati, Eklavya Motghare, Rishi Yadav</span>
+            <footer className="mt-16 hidden w-full border-t border-black/5 bg-white/40 py-6 text-center backdrop-blur-xl dark:border-white/5 dark:bg-black/40 md:block">
+                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-gray-500">
+                    Created by <span className="font-semibold text-gray-800 dark:text-gray-300">Kartik Jayant, Krish Prajapati, Eklavya Motghare & Rishi Yadav</span>
                 </p>
             </footer>
         </div>

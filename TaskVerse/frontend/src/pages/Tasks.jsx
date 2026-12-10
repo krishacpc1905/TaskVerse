@@ -82,24 +82,23 @@ const Tasks = () => {
     };
 
     return (
-        <div className="space-y-16 animate-slide-up pb-20">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pt-4">
+        <div className="page-shell animate-slide-up">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h1 className="text-6xl md:text-7xl font-black tracking-tight mb-4 font-outfit text-black dark:text-white text-gradient leading-none">
-                        Quests
-                    </h1>
-                    <p className="text-[#86868B] dark:text-[#A1A1A6] text-2xl font-semibold tracking-tight">Orchestrate your path to inevitable success.</p>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">Quest log</p>
+                    <h1 className="page-title text-gradient">Quests</h1>
+                    <p className="page-subtitle">Turn your goals into focused, trackable progress.</p>
                 </div>
                 <button
                     onClick={() => setShowModal(true)}
-                    className="h-16 px-10 rounded-[1.5rem] bg-black dark:bg-white text-white dark:text-black hover:scale-105 flex items-center gap-4 font-black uppercase tracking-widest text-sm transition-all shadow-2xl active:scale-95 group border-black/5 dark:border-white/10"
+                    className="ui-focus flex h-12 items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-blue-700"
                 >
-                    <PlusIcon className="w-6 h-6 stroke-[3] group-hover:rotate-90 transition-transform duration-300" />
-                    <span>Initiate Quest</span>
+                    <PlusIcon className="h-5 w-5" />
+                    <span>New quest</span>
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {tasks.map(task => (
                     <TaskCard
                         key={task._id}
@@ -112,63 +111,66 @@ const Tasks = () => {
                 ))}
 
                 {tasks.length === 0 && (
-                    <div className="col-span-full py-48 text-center glass-panel rounded-[4rem] border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/[0.01] shadow-xl">
-                        <div className="w-32 h-32 bg-black/5 dark:bg-white/5 rounded-[3rem] flex items-center justify-center mx-auto mb-10 rotate-12 shadow-inner">
-                            <ShieldCheckIcon className="w-16 h-16 text-[#86868B] dark:text-[#A1A1A6] stroke-[1.5]" />
+                    <div className="glass-panel col-span-full rounded-3xl border-black/5 bg-white/50 px-6 py-24 text-center shadow-lg dark:border-white/10 dark:bg-white/[0.02]">
+                        <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-black/5 dark:bg-white/5">
+                            <ShieldCheckIcon className="h-8 w-8 text-gray-400" />
                         </div>
-                        <h3 className="text-4xl font-black text-black dark:text-white mb-4 font-outfit tracking-tighter uppercase">No Active Objectives</h3>
-                        <p className="text-[#86868B] dark:text-[#A1A1A6] text-xl font-medium italic">"The best way to predict the future is to create it."</p>
+                        <h2 className="font-outfit text-2xl font-black text-black dark:text-white">No quests yet</h2>
+                        <p className="mt-2 text-gray-500 dark:text-gray-400">Create your first quest and start building momentum.</p>
                     </div>
                 )}
             </div>
 
             {showModal && (
-                <div className="fixed inset-0 bg-white/60 dark:bg-black/80 backdrop-blur-2xl flex items-center justify-center p-6 z-[100] animate-fade-in">
-                    <div className="glass-panel w-full max-w-2xl rounded-[3.5rem] p-12 shadow-2xl animate-slide-up relative border-black/10 dark:border-white/10 overflow-hidden bg-white dark:bg-[#1C1C1E]">
-                        <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-[#0071E3] via-[#5E5CE6] to-[#0071E3]"></div>
+                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white/70 p-4 backdrop-blur-xl dark:bg-black/80 sm:p-6" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setShowModal(false)}>
+                    <div role="dialog" aria-modal="true" aria-labelledby="quest-dialog-title" className="glass-panel relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border-black/10 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#1C1C1E] sm:p-8">
 
                         <button
                             onClick={() => setShowModal(false)}
-                            className="absolute top-10 right-10 p-4 rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-black dark:text-white transition-colors border border-black/5 dark:border-white/5 active:scale-90 flex items-center justify-center shadow-sm"
+                            className="ui-focus absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-xl bg-black/5 text-black transition-colors hover:bg-black/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                            aria-label="Close new quest dialog"
                         >
                             <XIcon className="w-6 h-6 stroke-[3]" />
                         </button>
 
-                        <h2 className="text-5xl font-black mb-12 font-outfit text-black dark:text-white tracking-tighter uppercase">Quest Blueprint</h2>
+                        <h2 id="quest-dialog-title" className="font-outfit pr-14 text-3xl font-black tracking-tight text-black dark:text-white">Create a quest</h2>
+                        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Define the goal, priority, and time frame.</p>
 
-                        <form onSubmit={handleCreate} className="space-y-10">
-                            <div className="space-y-4">
-                                <label className="block text-xs font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-2">Objective Designation</label>
+                        <form onSubmit={handleCreate} className="mt-8 space-y-6">
+                            <div className="space-y-2">
+                                <label htmlFor="quest-title" className="block text-sm font-bold text-gray-700 dark:text-gray-300">Quest title</label>
                                 <input
+                                    id="quest-title"
                                     type="text"
-                                    autoFocus
                                     required
                                     value={newTask.title}
                                     onChange={e => setNewTask({ ...newTask, title: e.target.value })}
-                                    className="w-full bg-black/5 dark:bg-black/40 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[1.5rem] px-8 py-6 text-black dark:text-white placeholder:text-[#86868B] dark:placeholder:text-[#424245] focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-2xl font-bold font-outfit"
-                                    placeholder="e.g. Architect the Future"
+                                    className="ui-focus w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3 text-base font-semibold text-black placeholder:text-gray-400 dark:border-white/10 dark:bg-black/30 dark:text-white"
+                                    placeholder="e.g. Finish the product brief"
                                 />
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                                <div className="space-y-4">
-                                    <label className="block text-xs font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-2">Priority Tier</label>
+                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <div className="space-y-2">
+                                    <label htmlFor="quest-priority" className="block text-sm font-bold text-gray-700 dark:text-gray-300">Priority</label>
                                     <select
+                                        id="quest-priority"
                                         value={newTask.priority}
                                         onChange={e => setNewTask({ ...newTask, priority: e.target.value })}
-                                        className="w-full bg-black/5 dark:bg-black/40 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[1.5rem] px-8 py-6 text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 appearance-none font-bold text-lg cursor-pointer transition-all"
+                                        className="ui-focus w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3 font-semibold text-black dark:border-white/10 dark:bg-black/30 dark:text-white"
                                     >
                                         <option value="High">🔴 CRITICAL PRIORITY</option>
                                         <option value="Medium">🟠 ANALYTIC PRIORITY</option>
                                         <option value="Low">🟢 STANDARD PRIORITY</option>
                                     </select>
                                 </div>
-                                <div className="space-y-4">
-                                    <label className="block text-xs font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-2">Category Sector</label>
+                                <div className="space-y-2">
+                                    <label htmlFor="quest-category" className="block text-sm font-bold text-gray-700 dark:text-gray-300">Category</label>
                                     <select
+                                        id="quest-category"
                                         value={newTask.category}
                                         onChange={e => setNewTask({ ...newTask, category: e.target.value })}
-                                        className="w-full bg-black/5 dark:bg-black/40 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[1.5rem] px-8 py-6 text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 appearance-none font-bold text-lg cursor-pointer transition-all"
+                                        className="ui-focus w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3 font-semibold text-black dark:border-white/10 dark:bg-black/30 dark:text-white"
                                     >
                                         <option>Academics</option>
                                         <option>Personal Growth</option>
@@ -178,21 +180,22 @@ const Tasks = () => {
                                 </div>
                             </div>
 
-                            <div className="space-y-4">
-                                <label className="block text-xs font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-2">Temporal Duration (Days)</label>
+                            <div className="space-y-2">
+                                <label htmlFor="quest-duration" className="block text-sm font-bold text-gray-700 dark:text-gray-300">Duration in days</label>
                                 <input
+                                    id="quest-duration"
                                     type="number"
                                     min="1"
                                     required
                                     value={newTask.totalDays}
                                     onChange={e => setNewTask({ ...newTask, totalDays: parseInt(e.target.value) || 1 })}
-                                    className="w-full bg-black/5 dark:bg-black/40 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[1.5rem] px-8 py-6 text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 font-black text-2xl transition-all"
+                                    className="ui-focus w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3 font-semibold text-black dark:border-white/10 dark:bg-black/30 dark:text-white"
                                 />
                             </div>
 
-                            <div className="pt-6">
-                                <button type="submit" className="w-full bg-black dark:bg-white text-white dark:text-black hover:bg-gray-900 dark:hover:bg-gray-100 py-6 rounded-[1.75rem] transition-all font-black text-2xl shadow-2xl active:scale-[0.98] uppercase tracking-[0.2em]">
-                                    Log Objective
+                            <div className="pt-2">
+                                <button type="submit" className="ui-focus w-full rounded-xl bg-blue-600 py-3.5 font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-blue-700">
+                                    Create quest
                                 </button>
                             </div>
                         </form>

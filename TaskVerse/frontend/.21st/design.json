@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "project": {
+    "name": "taskverse-frontend",
+    "productType": "gamified task management application",
+    "stack": [
+      "react",
+      "tailwind-v3",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css"
+    ],
+    "components": [],
+    "assets": [],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--bg-primary": {
+        "value": "#000000",
+        "source": "src/index.css"
+      },
+      "--bg-secondary": {
+        "value": "#1C1C1E",
+        "source": "src/index.css"
+      },
+      "--text-primary": {
+        "value": "#F5F5F7",
+        "source": "src/index.css"
+      },
+      "--text-secondary": {
+        "value": "#A1A1A6",
+        "source": "src/index.css"
+      },
+      "--glass-border": {
+        "value": "rgba(255, 255, 255, 0.1)",
+        "source": "src/index.css"
+      },
+      "--accent-blue": {
+        "value": "#0A84FF",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {
+      "--glass-shadow": {
+        "value": "rgba(0, 0, 0, 0.5)",
+        "source": "src/index.css"
+      }
+    },
+    "motion": {},
+    "density": "comfortable"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "decision": "Use a compact responsive app shell with a desktop top bar and mobile bottom navigation.",
+      "reason": "Preserves TaskVerse's glass-and-blue identity while reducing oversized chrome and keeping primary destinations thumb-accessible."
+    },
+    {
+      "decision": "Use rounded 12–24px controls and surfaces with restrained shadows and motion.",
+      "reason": "Creates clearer hierarchy and denser task workflows without changing the established visual language."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v3",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-10T18:51:34.409Z"
+}
